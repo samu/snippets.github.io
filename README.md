@@ -206,11 +206,12 @@ WebPs and CSS together. The website itself needs no image-processing tools.
 [Analytics documentation](docs/analytics.md) explains the events, privacy
 boundaries, short-lived visit ID, backend rollout and testing. Configure
 collection and the visit-ID feature independently in
-`src/lib/analytics-config.js`. `.env.development` supplies the local endpoint
-and hostnames through `src/lib/analytics-config.js`. Development on `127.0.0.1`
-or `localhost` sends events to the local Supabase endpoint at
-`http://127.0.0.1:54321/functions/v1/analytics`. Production builds use the
-production configuration; local build previews and LAN hosts send no events. The
+`src/lib/analytics-config.js`. The ignored `.env` file supplies
+the development endpoint and hostnames through `src/lib/analytics-config.js`.
+Set `PUBLIC_ANALYTICS_ENDPOINT` to your collector URL and `PUBLIC_ANALYTICS_HOSTS`
+to `127.0.0.1,localhost` to enable local tracking. Production builds run in CI,
+where this local file is absent, and use the production configuration. Local
+builds also load `.env`, so their previews use the local settings. The
 backend contract and app migration notes live in
 `snippets-supabase/docs/analytics.md`.
 

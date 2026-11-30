@@ -23,33 +23,32 @@ Edit the defaults in `src/lib/analytics-config.js`, then rebuild and publish:
 | `hosts`            | `snippets.ch`, `www.snippets.ch` | Exact hostnames allowed to send in production builds. Local build previews and LAN hosts send nothing.                     |
 | `endpoint`         | Snippets API                     | Collector URL; never put secrets here.                                                                                     |
 
-Astro loads `.env.development` during `pnpm dev` (or `pnpm start`):
+Create an ignored `.env` file. Astro loads it during
+`pnpm dev` (or `pnpm start`). Replace the example endpoint with your collector URL:
 
 ```dotenv
-PUBLIC_ANALYTICS_ENDPOINT=http://127.0.0.1:54321/functions/v1/analytics
+PUBLIC_ANALYTICS_ENDPOINT=https://YOUR_PROJECT.supabase.co/functions/v1/analytics
 PUBLIC_ANALYTICS_HOSTS=127.0.0.1,localhost
 ```
 
 `src/lib/analytics-config.js` combines these environment values with the
 defaults above. The layout only imports and passes the resulting configuration
 to the browser script. The collection and visit-ID switches still apply.
-Production builds do not load `.env.development` and use the defaults;
-`pnpm preview` serves that built configuration.
+Production builds run in CI, where the local `.env` file is absent, and use the
+defaults. Local builds also load `.env`; `pnpm preview` serves the configuration
+embedded in that build.
 
-The development file is committed because it contains public local defaults. Put
-machine-specific changes in the ignored `.env.development.local` file.
+Keep development settings in this ignored file so they stay out of Git. Without
+it, the default hostname allowlist disables tracking on local development hosts.
 
-The local backend must allow the dev server's origin. In
-`snippets-supabase/supabase/functions/.env`, set:
+The hosted development backend must allow the dev server's origin. Configure
+its `ANALYTICS_ALLOWED_ORIGINS` setting to include:
 
 ```dotenv
 ANALYTICS_ALLOWED_ORIGINS=http://127.0.0.1:64530,http://localhost:64530
 ```
 
-To load this environment file explicitly, run
-`supabase functions serve --env-file supabase/functions/.env` from
-`snippets-supabase`. Keep this setting local; production retains its own allowed
-origins.
+Production retains its own allowed origins.
 
 The backend has an independent `ANALYTICS_VISIT_IDS_ENABLED=false` switch. It
 discards incoming visit IDs before insertion, including IDs from apps. It does
