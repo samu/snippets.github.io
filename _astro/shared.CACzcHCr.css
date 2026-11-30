@@ -1,0 +1,25 @@
+/* Typography and color hooks shared by homepage and content layouts. */
+:root {
+  font-optical-sizing: auto;
+}
+.wordmark {
+  font-weight: 650;
+}
+.docs-page :is(.overview-header h1, .article-header h1) {
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+::selection {
+  background: var(--selection-bg);
+  color: var(--selection-ink);
+}
+.ink-accent {
+  color: var(--heading-accent);
+}
+.overview-eyebrow {
+  color: var(--muted);
+  font-weight: 650;
+}
+[data-tone] {
+  --section-accent: var(--heading-accent);
+}

@@ -1,0 +1,110 @@
+.doc-figure:where(.astro-yxao5yby) {
+  min-width: 0;
+  margin: 30px 0 36px;
+  width: 100%;
+}
+
+.doc-figure:where(.astro-yxao5yby) img {
+  margin: auto;
+  max-height: 720px;
+  object-fit: contain;
+  border-radius: 7px;
+  border: 1px solid var(--screenshot-edge);
+  background: #fafaf9;
+}
+
+.image-link:where(.astro-yxao5yby) {
+  display: block;
+  cursor: zoom-in;
+  border-radius: 8px;
+}
+
+.image-link:where(.astro-yxao5yby):hover img {
+  border-color: #d0d6db;
+}
+
+.doc-figure:where(.astro-yxao5yby) .doc-row {
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--paper);
+  margin: 0;
+}
+
+@media (width <= 760px) {
+  .doc-figure:where(.astro-yxao5yby) {
+    margin: 26px 0;
+  }
+}
+
+@media print {
+  .doc-figure:where(.astro-yxao5yby) {
+    break-inside: avoid;
+  }
+}
+
+.docs-page .image-link:where(.astro-yxao5yby):hover img {
+  border-color: var(--accent-border);
+}
+
+.docs-page .doc-figure:where(.astro-yxao5yby) > .image-link:where(.astro-yxao5yby) {
+  padding: clamp(10px, 1.6vw, 18px);
+  background: var(--showcase);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+@media (width <= 700px) {
+  .docs-page .doc-figure:where(.astro-yxao5yby) > .image-link:where(.astro-yxao5yby) {
+    padding: 8px;
+    border-radius: 9px;
+  }
+}
+
+@media print {
+  .docs-page .doc-figure:where(.astro-yxao5yby) > .image-link:where(.astro-yxao5yby) {
+    padding: 0;
+    background: none;
+    border: 0;
+  }
+}
+
+@container theme style(--theme: dark) {
+  :root .docs-page .doc-figure:where(.astro-yxao5yby) img {
+    background: var(--panel);
+  }
+}
+.callout:where(.astro-ywydhrtb) {
+  margin: 28px 0;
+  padding: 21px 24px;
+  background: #f4f7f9;
+  border: 1px solid #e4ecf1;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.callout:where(.astro-ywydhrtb) .callout-label:where(.astro-ywydhrtb) {
+  font-weight: 650;
+  color: #365c7b;
+  margin-bottom: 9px;
+  font-size: 12px;
+}
+
+.callout:where(.astro-ywydhrtb) p:last-child {
+  margin-bottom: 0;
+}
+
+@media (width <= 420px) {
+  .callout:where(.astro-ywydhrtb) {
+    padding: 18px;
+  }
+}
+
+.docs-page .callout:where(.astro-ywydhrtb) {
+  background: var(--paper);
+  border-color: var(--border);
+}
+
+.docs-page .callout:where(.astro-ywydhrtb) .callout-label:where(.astro-ywydhrtb) {
+  color: var(--heading);
+}

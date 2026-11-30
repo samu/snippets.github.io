@@ -1,0 +1,485 @@
+.topic-group:where(.astro-avn6we46) ul:where(.astro-avn6we46) {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.overview-eyebrow:where(.astro-avn6we46) {
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: .14em;
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+
+.overview-header:where(.astro-avn6we46) h1:where(.astro-avn6we46) {
+  font-size: clamp(35px, 3.8vw, 54px);
+  line-height: 1.16;
+  letter-spacing: -.045em;
+  font-weight: 550;
+}
+
+.overview-header:where(.astro-avn6we46) p:where(.astro-avn6we46) {
+  font-size: 15px;
+  line-height: 1.85;
+  color: var(--muted);
+  margin-top: 22px;
+}
+
+.start-guide:where(.astro-avn6we46) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  margin-top: 38px;
+  padding: 31px 36px;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  background: linear-gradient(115deg, #f8f9f9, #fcfcfb);
+  overflow: hidden;
+  transition: border-color .2s;
+}
+
+.start-guide:where(.astro-avn6we46):hover {
+  border-color: #bacbd7;
+}
+
+.small-label:where(.astro-avn6we46) {
+  font-size: 9px;
+  font-weight: 650;
+  letter-spacing: .1em;
+  color: var(--muted);
+}
+
+.start-guide:where(.astro-avn6we46) h2:where(.astro-avn6we46) {
+  font-size: 25px;
+  line-height: 1.35;
+  margin-top: 11px;
+  font-weight: 550;
+}
+
+.start-guide:where(.astro-avn6we46) p:where(.astro-avn6we46) {
+  font-size: 12px;
+  line-height: 1.8;
+  color: var(--muted);
+  margin-top: 9px;
+  max-width: 370px;
+}
+
+.start-link:where(.astro-avn6we46) {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  font-size: 12px;
+  font-weight: 550;
+  color: var(--accent);
+  margin-top: 24px;
+}
+
+.start-link:where(.astro-avn6we46) svg {
+  width: 16px;
+  height: 16px;
+}
+
+.guide-art:where(.astro-avn6we46) {
+  width: 140px;
+  flex-shrink: 0;
+  transform: rotate(-8deg);
+}
+
+.guide-art:where(.astro-avn6we46) img {
+  width: 140px;
+  filter: drop-shadow(0 12px 14px #00000008);
+}
+
+.guide-paths:where(.astro-avn6we46), .all-guides:where(.astro-avn6we46) {
+  margin-top: 49px;
+}
+
+.section-title:where(.astro-avn6we46) {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 22px;
+}
+
+.section-title:where(.astro-avn6we46) h2:where(.astro-avn6we46) {
+  font-size: 19px;
+  font-weight: 550;
+}
+
+.path-grid:where(.astro-avn6we46) {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.path-card:where(.astro-avn6we46) {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 24px 22px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  transition: border-color .2s, background .2s;
+}
+
+.path-card:where(.astro-avn6we46):hover {
+  background: #fafbfc;
+  border-color: #bccdd9;
+}
+
+.path-top:where(.astro-avn6we46) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  color: #6a8396;
+  margin-bottom: 28px;
+}
+
+.path-top:where(.astro-avn6we46) svg {
+  width: 24px;
+  height: 24px;
+}
+
+.path-top:where(.astro-avn6we46) span:where(.astro-avn6we46) {
+  font-size: 10px;
+  color: #a0a5a8;
+}
+
+.path-card:where(.astro-avn6we46) h3:where(.astro-avn6we46) {
+  font-size: 16px;
+  line-height: 1.5;
+  font-weight: 600;
+  max-width: 200px;
+}
+
+.path-card:where(.astro-avn6we46) p:where(.astro-avn6we46) {
+  font-size: 11px;
+  line-height: 1.9;
+  color: var(--muted);
+  margin-top: 10px;
+  margin-bottom: 25px;
+}
+
+.card-arrow:where(.astro-avn6we46) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 10px;
+  font-size: 10px;
+  color: var(--accent);
+  margin-top: auto;
+}
+
+.card-arrow:where(.astro-avn6we46) svg {
+  width: 15px;
+  height: 15px;
+}
+
+.all-guides:where(.astro-avn6we46) {
+  padding-top: 7px;
+}
+
+.topic-grid:where(.astro-avn6we46) {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px 44px;
+}
+
+.topic-group:where(.astro-avn6we46) {
+  border-top: 1px solid var(--border);
+  padding-top: 18px;
+}
+
+.topic-group:where(.astro-avn6we46) h3:where(.astro-avn6we46) {
+  font-size: 12px;
+  font-weight: 650;
+  margin-bottom: 12px;
+}
+
+.topic-group:where(.astro-avn6we46) a:where(.astro-avn6we46) {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.topic-group:where(.astro-avn6we46) a:where(.astro-avn6we46):hover {
+  color: var(--accent);
+}
+
+.topic-group:where(.astro-avn6we46) svg {
+  width: 13px;
+  height: 13px;
+  color: #a5b0b7;
+}
+
+.topic-group:where(.astro-avn6we46) small:where(.astro-avn6we46) {
+  font-size: 9px;
+  color: #8b8b88;
+  white-space: nowrap;
+}
+
+.help-banner:where(.astro-avn6we46) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  border-top: 1px solid var(--border);
+  padding-top: 29px;
+  margin-top: 48px;
+}
+
+.help-banner:where(.astro-avn6we46) h2:where(.astro-avn6we46) {
+  font-size: 16px;
+  font-weight: 550;
+}
+
+.help-banner:where(.astro-avn6we46) p:where(.astro-avn6we46) {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 8px;
+}
+
+.help-banner:where(.astro-avn6we46) a:where(.astro-avn6we46) {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  color: var(--accent);
+}
+
+.help-banner:where(.astro-avn6we46) svg {
+  width: 16px;
+  height: 16px;
+}
+
+@media (width <= 1240px) {
+  .path-grid:where(.astro-avn6we46) {
+    gap: 12px;
+  }
+
+  .path-card:where(.astro-avn6we46) {
+    padding: 20px 17px;
+  }
+
+  .path-card:where(.astro-avn6we46) h3:where(.astro-avn6we46) {
+    font-size: 15px;
+  }
+
+  .start-guide:where(.astro-avn6we46) {
+    padding: 28px;
+  }
+
+  .guide-art:where(.astro-avn6we46) {
+    width: 110px;
+  }
+}
+
+@media (width <= 1000px) {
+  .overview-header:where(.astro-avn6we46) h1:where(.astro-avn6we46) {
+    font-size: 38px;
+  }
+
+  .path-grid:where(.astro-avn6we46) {
+    grid-template-columns: 1fr;
+  }
+
+  .path-card:where(.astro-avn6we46) {
+    display: grid;
+    grid-template-columns: 30px 1fr;
+    column-gap: 18px;
+    padding: 21px;
+  }
+
+  .path-top:where(.astro-avn6we46) {
+    grid-row: 1 / 4;
+    margin: 0;
+  }
+
+  .path-top:where(.astro-avn6we46) span:where(.astro-avn6we46) {
+    display: none;
+  }
+
+  .path-card:where(.astro-avn6we46) h3:where(.astro-avn6we46) {
+    max-width: none;
+  }
+
+  .path-card:where(.astro-avn6we46) p:where(.astro-avn6we46) {
+    margin-bottom: 14px;
+  }
+
+  .card-arrow:where(.astro-avn6we46) {
+    justify-content: flex-start;
+  }
+
+  .start-guide:where(.astro-avn6we46) {
+    gap: 14px;
+  }
+
+  .guide-art:where(.astro-avn6we46) {
+    width: 85px;
+  }
+
+  .start-guide:where(.astro-avn6we46) h2:where(.astro-avn6we46) {
+    font-size: 22px;
+  }
+
+  .topic-grid:where(.astro-avn6we46) {
+    gap: 24px;
+  }
+}
+
+@media (width <= 760px) {
+  .overview-eyebrow:where(.astro-avn6we46) {
+    font-size: 9px;
+    margin-bottom: 17px;
+  }
+
+  .overview-header:where(.astro-avn6we46) h1:where(.astro-avn6we46) {
+    font-size: 38px;
+  }
+
+  .overview-header:where(.astro-avn6we46) p:where(.astro-avn6we46) {
+    font-size: 14px;
+    margin-top: 18px;
+  }
+
+  .start-guide:where(.astro-avn6we46) {
+    margin-top: 28px;
+    padding: 24px;
+  }
+
+  .start-guide:where(.astro-avn6we46) h2:where(.astro-avn6we46) {
+    font-size: 22px;
+  }
+
+  .start-guide:where(.astro-avn6we46) p:where(.astro-avn6we46) {
+    font-size: 12px;
+  }
+
+  .start-guide:where(.astro-avn6we46) .guide-art:where(.astro-avn6we46) {
+    width: 85px;
+  }
+
+  .guide-paths:where(.astro-avn6we46), .all-guides:where(.astro-avn6we46) {
+    margin-top: 38px;
+  }
+
+  .path-card:where(.astro-avn6we46) {
+    padding: 22px;
+  }
+
+  .path-card:where(.astro-avn6we46) h3:where(.astro-avn6we46) {
+    font-size: 16px;
+  }
+
+  .path-card:where(.astro-avn6we46) p:where(.astro-avn6we46) {
+    font-size: 12px;
+  }
+
+  .topic-grid:where(.astro-avn6we46) {
+    gap: 28px 24px;
+  }
+
+  .help-banner:where(.astro-avn6we46) {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (width <= 420px) {
+  .overview-header:where(.astro-avn6we46) h1:where(.astro-avn6we46) {
+    font-size: 32px;
+  }
+
+  .start-guide:where(.astro-avn6we46) {
+    padding: 23px;
+    position: relative;
+  }
+
+  .start-guide:where(.astro-avn6we46) > div:where(.astro-avn6we46):first-child {
+    position: relative;
+    z-index: 1;
+  }
+
+  .start-guide:where(.astro-avn6we46) .guide-art:where(.astro-avn6we46) {
+    display: none;
+  }
+
+  .topic-grid:where(.astro-avn6we46) {
+    grid-template-columns: 1fr;
+  }
+
+  .overview-header:where(.astro-avn6we46) p:where(.astro-avn6we46) {
+    font-size: 13px;
+  }
+}
+
+.docs-page .overview-header:where(.astro-avn6we46) h1:where(.astro-avn6we46) > span:where(.astro-avn6we46) {
+  color: var(--heading-accent);
+}
+
+.docs-page .overview-header:where(.astro-avn6we46) p:where(.astro-avn6we46) {
+  color: var(--ink);
+}
+
+.docs-page .start-guide:where(.astro-avn6we46) {
+  background: var(--paper);
+  border-color: var(--border);
+}
+
+.docs-page .start-guide:where(.astro-avn6we46):hover {
+  background: var(--panel-strong);
+  border-color: var(--border);
+}
+
+.docs-page .start-guide:where(.astro-avn6we46) .small-label:where(.astro-avn6we46) {
+  color: var(--muted);
+  font-weight: 650;
+}
+
+.docs-page .start-guide:where(.astro-avn6we46) h2:where(.astro-avn6we46) {
+  font-weight: 650;
+}
+
+.docs-page .start-link:where(.astro-avn6we46) {
+  font-weight: 650;
+}
+
+.docs-page .guide-art:where(.astro-avn6we46) {
+  transform: none;
+}
+
+.docs-page .path-card:where(.astro-avn6we46) {
+  background: var(--panel);
+  border-color: var(--border);
+}
+
+.docs-page .path-top:where(.astro-avn6we46) {
+  color: var(--accent);
+}
+
+.docs-page .path-top:where(.astro-avn6we46) span:where(.astro-avn6we46), .docs-page .topic-group:where(.astro-avn6we46) svg, .docs-page .topic-group:where(.astro-avn6we46) small:where(.astro-avn6we46) {
+  color: var(--muted);
+}
+
+.docs-page .path-card:where(.astro-avn6we46):hover {
+  background: var(--paper);
+  border-color: var(--accent-border);
+}
+
+.docs-page .path-card:where(.astro-avn6we46) p:where(.astro-avn6we46), .docs-page .topic-group:where(.astro-avn6we46) a:where(.astro-avn6we46) {
+  color: var(--ink);
+}
+
+.docs-page .card-arrow:where(.astro-avn6we46) {
+  font-weight: 600;
+}
