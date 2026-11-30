@@ -3,8 +3,9 @@
 Static Astro site for [snippets.ch](https://snippets.ch): homepage,
 documentation, news, pricing and legal pages. The published build contains HTML,
 CSS, fonts and media, plus small inline scripts for homepage scroll restoration
-and first-party analytics. CSS controls themes, animation geometry and timing;
-a small compatibility guard synchronizes the note/header docking trigger. Analytics never controls navigation or animation.
+and first-party analytics. CSS controls themes, animation geometry and timing; a
+small compatibility guard synchronizes the note/header docking trigger.
+Analytics never controls navigation or animation.
 
 ## Development
 
@@ -132,8 +133,8 @@ smoothly returns the note to its original position. The centered note is the
 default CSS layout, so the first scroll-timeline sample does not trigger a
 fly-in on page load. With JavaScript enabled, the lifecycle guard reads the CSS
 threshold from the zero-size `.note-scene` and flips a shared state attribute
-when scrolling crosses it. Ordinary style changes reliably start transitions
-on mobile browsers that skip them during scroll-timeline sampling. The passive
+when scrolling crosses it. Ordinary style changes reliably start transitions on
+mobile browsers that skip them during scroll-timeline sampling. The passive
 scroll listener only updates state at crossings; geometry is measured on
 initialization and resize. The CSS scroll-state animation remains the fallback
 when JavaScript is disabled.
@@ -163,9 +164,9 @@ frames for restoration and scroll timelines to settle, then restores their CSS
 transitions. It also suppresses transitions on `pagehide` for page-cache returns
 and prevents smooth anchor scrolling during initialization. It also synchronizes
 the docking state before restoring transitions. It does not change scroll
-positions or calculate animation progress. With
-JavaScript disabled, the CSS interactions still work, but the entrance may
-replay when restoring a scrolled page.
+positions or calculate animation progress. With JavaScript disabled, the CSS
+interactions still work, but the entrance may replay when restoring a scrolled
+page.
 
 `reveal.css` gives content its shared fade-and-rise entrance. View timelines
 measure an element entering the viewport. Where supported, timeline triggers let
