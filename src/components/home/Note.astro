@@ -41,12 +41,24 @@ import "../../styles/note-atlas.css";
     @media (prefers-reduced-motion: no-preference) {
       .note-scene {
         display: block;
+        /* Also exposes the CSS threshold to the browser compatibility guard. */
+        position: absolute;
+        top: calc(var(--dock-start) + 1px);
+        width: 0;
+        height: 0;
         container-name: note-docking;
         --note-dock-state: intro;
         /* Only the state follows scroll; the movement runs on elapsed time. */
         animation: note-dock-state auto step-end both;
         animation-timeline: scroll(root block);
         animation-range: var(--dock-start) calc(var(--dock-start) + 1px);
+      }
+      :global(:root[data-intro-dock]) .note-scene {
+        animation: none;
+        --note-dock-state: intro;
+      }
+      :global(:root[data-intro-dock="header"]) .note-scene {
+        --note-dock-state: header;
       }
       .note-mover {
         position: fixed;

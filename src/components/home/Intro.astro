@@ -158,6 +158,13 @@
         animation-timeline: scroll(root block);
         animation-range: var(--dock-start) calc(var(--dock-start) + 1px);
       }
+      :root[data-intro-dock] .site-header {
+        animation: none;
+        --header-state: intro;
+      }
+      :root[data-intro-dock="header"] .site-header {
+        --header-state: full;
+      }
       .site-header::before {
         opacity: 0;
         transition: opacity 420ms ease;
