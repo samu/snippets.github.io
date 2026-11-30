@@ -51,7 +51,7 @@ keep dev/preview in the foreground. Stop background servers with
 | `media/screenshots/`                            | PNG screenshot sources, discovered automatically         |
 | `public/assets/`                                | Published fonts, videos, note atlas and light textures   |
 | `public/pricing.json`                           | Pricing data shared by the page and external consumers   |
-| `src/pages/news.json.js`                        | Generates the public news feed from published articles  |
+| `src/pages/news.json.js`                        | Generates the public news feed from published articles   |
 | `src/dev/showcase/`                             | Development-only showcase scenes and device mockup       |
 | `astro.config.mjs`                              | Domain, port, Markdown, dev routes and sitemap           |
 | `scripts/`                                      | Output checks and optional media generation              |
@@ -64,8 +64,8 @@ screenshots in `media/screenshots/landing-page/`. Select a scene and switch
 mobile previews between 321px and 1284px; previews fit the available screen
 width. The desktop scene uses its original 880px layout.
 
-The scene palettes and copy live in `src/dev/showcase/scenes.js`; the layout
-and original device frame live beside it. Native radio controls and CSS handle
+The scene palettes and copy live in `src/dev/showcase/scenes.js`; the layout and
+original device frame live beside it. Native radio controls and CSS handle
 selection, with no React or browser JavaScript. The page is marked noindex and
 does not collect analytics.
 
@@ -206,14 +206,13 @@ WebPs and CSS together. The website itself needs no image-processing tools.
 [Analytics documentation](docs/analytics.md) explains the events, privacy
 boundaries, short-lived visit ID, backend rollout and testing. Configure
 collection and the visit-ID feature independently in
-`src/lib/analytics-config.js`. The ignored `.env` file supplies
-the development endpoint and hostnames through `src/lib/analytics-config.js`.
-Set `PUBLIC_ANALYTICS_ENDPOINT` to your collector URL and `PUBLIC_ANALYTICS_HOSTS`
+`src/lib/analytics-config.js`. The ignored `.env` file supplies the development
+endpoint and hostnames through `src/lib/analytics-config.js`. Set
+`PUBLIC_ANALYTICS_ENDPOINT` to your collector URL and `PUBLIC_ANALYTICS_HOSTS`
 to `127.0.0.1,localhost` to enable local tracking. Production builds run in CI,
 where this local file is absent, and use the production configuration. Local
-builds also load `.env`, so their previews use the local settings. The
-backend contract and app migration notes live in
-`snippets-supabase/docs/analytics.md`.
+builds also load `.env`, so their previews use the local settings. The backend
+contract and app migration notes live in `snippets-supabase/docs/analytics.md`.
 
 ## Writing news
 
@@ -245,11 +244,11 @@ Markdown headings, lists, links and images work as usual.
   replacing the examples with real content.
 - `draft: true` makes a post visible only in local development (`pnpm dev`),
   with a Draft label, a preview notice, and a noindex tag. Production builds
-  exclude its page, listing and related-post cards, and sitemap entry.
-  Drafts are always excluded from `/news.json`, including in
-  development. Omit the flag or set it to `false` to publish on the next build.
-  The v0.24.0 changelog uses this while its entries are fictional; replace them
-  with verified changes before publishing.
+  exclude its page, listing and related-post cards, and sitemap entry. Drafts
+  are always excluded from `/news.json`, including in development. Omit the flag
+  or set it to `false` to publish on the next build. The v0.24.0 changelog uses
+  this while its entries are fictional; replace them with verified changes
+  before publishing.
 - An optional `cover` supplies the featured image: `light`, optional `dark`, and
   `alt`. Image paths are relative to `media/screenshots/`, for example
   `landing-page/friday/light.png`. Dimensions come from the PNGs. The App Store
@@ -285,9 +284,9 @@ timestamp in milliseconds). Its article is available at `/news/{id}/`.
 ## Build constraints
 
 - `pnpm build` checks routes, local links/assets/anchors, heading spacing,
-  OS-based themes, dev-page exclusion and the browser-script allowlist. `pnpm check` runs
-  this output validator; it is not a TypeScript check or an external link
-  checker.
+  OS-based themes, dev-page exclusion and the browser-script allowlist.
+  `pnpm check` runs this output validator; it is not a TypeScript check or an
+  external link checker.
 - Keep `/pricing.json` and its existing fields available to external consumers.
   It is copied unchanged from `public/`.
 - Preserve the stylesheet order in `src/lib/styles.js`. HTML compression and CSS
