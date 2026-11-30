@@ -129,11 +129,24 @@
   @media (prefers-reduced-motion: no-preference) {
     .note-scene:where(.astro-z3rlygtc) {
       display: block;
+      position: absolute;
+      top: calc(var(--dock-start) + 1px);
+      width: 0;
+      height: 0;
       container-name: note-docking;
       --note-dock-state: intro;
       animation: step-end both note-dock-state;
       animation-timeline: scroll(root);
       animation-range: var(--dock-start) calc(var(--dock-start) + 1px);
+    }
+
+    :root[data-intro-dock] .note-scene:where(.astro-z3rlygtc) {
+      animation: none;
+      --note-dock-state: intro;
+    }
+
+    :root[data-intro-dock="header"] .note-scene:where(.astro-z3rlygtc) {
+      --note-dock-state: header;
     }
 
     .note-mover:where(.astro-z3rlygtc) {
@@ -356,6 +369,13 @@
         animation: header-state auto step-end both;
         animation-timeline: scroll(root block);
         animation-range: var(--dock-start) calc(var(--dock-start) + 1px);
+      }
+      :root[data-intro-dock] .site-header {
+        animation: none;
+        --header-state: intro;
+      }
+      :root[data-intro-dock="header"] .site-header {
+        --header-state: full;
       }
       .site-header::before {
         opacity: 0;
