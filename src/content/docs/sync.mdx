@@ -1,0 +1,70 @@
+---
+title: "Sync"
+description:
+  "Keep your notes with you, with control over where your data lives."
+draft: false
+---
+
+Snippets is offline-first by design. You choose where your notes are stored and
+can enable end-to-end encryption for GitHub sync with Pro.
+
+It has a built-in abstraction layer which allows it to sync to different
+targets. You can use the app fully offline and without creating an account: All
+your data is stored locally on your device and always remains under your
+control.
+
+To sync across multiple devices, connect a GitHub repository.
+
+## Sync Targets
+
+### Local folder
+
+All data is stored in a folder of your choice on your local disk. This allows
+you to back up your notes using tools like Google Drive, iCloud, Dropbox, or
+external disks and keep full control over your files without relying on any
+external service.
+
+The limitation of folder sync is that it cannot sync data to mobile devices, and
+it doesn't provide a good way to share notes with other users.
+
+### GitHub Repo
+
+Snippets can sync your data to a GitHub repository. There is no need for manual
+or scheduled commits. Instead, changes are synced automatically as soon as a
+document is modified. GitHub HTTP API is used under the hood, making it suitable
+for desktop and mobile devices.
+
+Pro adds end-to-end encryption and unlimited branches for GitHub sync.
+
+### Snippets Cloud
+
+Snippets Cloud is coming soon.
+
+## Workspaces
+
+Snippets lets you separate data into workspaces. Every workspace has its own
+sync target. This gives you a lot of flexibility in how to organize your work.
+For example, keep a temporary project on your disk with folder sync, use an
+encrypted GitHub workspace for journaling, and a separate GitHub workspace for
+work.
+
+## End-to-end encryption
+
+For GitHub workspaces, Pro lets you enable end-to-end encryption (E2EE).
+
+With E2EE enabled, your notes are encrypted on your device before they are
+uploaded to the sync target. The target only stores encrypted data and cannot
+read or understand your notes. Only your devices, which have the encryption key,
+can decrypt and display the content.
+
+This is different from many apps that only encrypt data during transfer (using
+HTTPS) but decrypt it again on their servers. In those systems, the service
+provider technically has the ability to access the data stored on their servers.
+With end-to-end encryption, the provider never receives the decryption keys,
+meaning your data remains 100% private.
+
+## Local Cache
+
+Every change you make to your documents is saved immediately in a local cache.
+This means you can continue using the app without restrictions even when you’re
+offline. As soon as you're back online, everything syncs automatically.

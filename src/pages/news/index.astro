@@ -1,0 +1,73 @@
+---
+import NewsLayout from "../../layouts/NewsLayout.astro";
+import PostCard from "../../components/news/PostCard.astro";
+import { news } from "../../data/news";
+const [latest, ...earlier] = news;
+---
+
+<NewsLayout
+  description="Announcements, release notes, and stories from the team."
+>
+  <div class="news-shell">
+    <header class="news-intro">
+      <p class="news-eyebrow">THE LATEST FROM SNIPPETS</p>
+      <h1>News</h1>
+      <p class="news-description">
+        Announcements, release notes, and stories from the team.
+      </p>
+    </header>
+    {latest && <section aria-label="Latest news">
+      <PostCard post={latest} featured />
+    </section>}
+    {earlier.length > 0 && <section
+      class="news-more"
+      aria-labelledby="more-news"
+    >
+      <div class="news-section-heading">
+        <h2 id="more-news">More from Snippets</h2>
+        <span>A few things worth sharing.</span>
+      </div>
+      <div class="news-grid">
+        {earlier.map((post) => (
+          <PostCard post={post} />
+        ))}
+      </div>
+    </section>}
+  </div>
+</NewsLayout>
+
+<style>
+  .news-intro {
+    padding: 82px 0 58px;
+  }
+  .news-eyebrow {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 650;
+    letter-spacing: 0.09em;
+    margin-bottom: 21px;
+  }
+  .news-intro h1 {
+    font-size: clamp(46px, 5.1vw, 68px);
+    line-height: 1.08;
+    font-weight: 700;
+    letter-spacing: -0.045em;
+  }
+  .news-description {
+    font-size: 17px;
+    line-height: 1.7;
+    margin-top: 25px;
+  }
+  @media (max-width: 760px) {
+    .news-intro {
+      padding-block: 50px 36px;
+    }
+    .news-intro h1 {
+      font-size: clamp(40px, 8vw, 54px);
+    }
+    .news-description {
+      font-size: 15px;
+      margin-top: 21px;
+    }
+  }
+</style>

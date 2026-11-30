@@ -1,0 +1,57 @@
+---
+import introRestorationScript from "../scripts/intro-restoration.js?raw";
+import analyticsScript from "../scripts/analytics.js?raw";
+import { analyticsConfig } from "../lib/analytics-config.js";
+
+const {
+  title,
+  description,
+  bodyClass,
+  bodyId,
+  noindex = false,
+  styles = [],
+} = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    {bodyClass === "home-page" && (
+      <script
+        is:inline
+        data-intro-restoration
+        set:html={introRestorationScript}
+      ></script>
+    )}
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/assets/note/note-open.webp" type="image/webp" />
+    <link
+      rel="preload"
+      href="/assets/fonts/inter-variable.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    {styles.map((href) => (
+      <link rel="stylesheet" href={href} />
+    ))}
+  </head>
+  <body class={bodyClass} id={bodyId}>
+    <slot />
+    {!noindex && (
+      <script
+        is:inline
+        data-analytics
+        data-config={JSON.stringify(analyticsConfig)}
+        set:html={analyticsScript}
+      ></script>
+    )}
+  </body>
+</html>
