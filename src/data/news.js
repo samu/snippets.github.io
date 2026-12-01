@@ -10,7 +10,7 @@ export const newsKinds = {
   release: {
     label: "Release notes",
     action: "See what’s changed",
-    icon: "release",
+    icon: "gift",
   },
 };
 

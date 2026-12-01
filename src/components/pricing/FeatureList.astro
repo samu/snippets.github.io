@@ -8,7 +8,7 @@ const { features } = Astro.props;
     {feature.planned ? (
       <span class="planned-marker" aria-hidden="true">○</span>
     ) : (
-      <Icon name="check" stroke-width="1.6" />
+      <Icon name="check" />
     )}<span
       >{feature.text}{feature.planned && <> <small>Planned</small></>}</span
     >

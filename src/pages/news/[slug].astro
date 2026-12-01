@@ -8,6 +8,7 @@ import Callout from "../../components/docs/Callout.astro";
 import LogoComparison from "../../components/news/LogoComparison.astro";
 import ScreenshotComparison from "../../components/news/ScreenshotComparison.astro";
 import AppStoreButton from "../../components/news/AppStoreButton.astro";
+import ReleaseHeading from "../../components/news/ReleaseHeading.astro";
 import { news } from "../../data/news";
 export function getStaticPaths() {
   return news.map((post) => ({
@@ -27,20 +28,11 @@ const related = news.filter((item) => item.slug !== post.slug).slice(0, 2);
   draft={post.draft}
 >
   <div class="news-shell">
-    <a class="news-back" href="/news/"><Icon /> All news</a>
     <article class:list={["update-article", `update-${post.kind}`]}>
+      <a class="news-back" href="/news/"><Icon /> All news</a>
       <header class="update-article-header">
         <PostMeta post={post} />
         <h1>{post.title}</h1>
-        <p class="update-deck">{post.description}</p>
-        <div class="post-byline">
-          <img
-            src="/assets/note/note-open.webp"
-            width="40"
-            height="40"
-            alt=""
-          /><span>From Snippets</span>
-        </div>
       </header>
       {post.draft ? (
         <p class="sample-notice">
@@ -66,12 +58,9 @@ const related = news.filter((item) => item.slug !== post.slug).slice(0, 2);
             LogoComparison,
             ScreenshotComparison,
             AppStoreButton,
+            ReleaseHeading,
           }}
         />
-      </div>
-      <div class="post-end">
-        <span>Thanks for reading.</span
-        ><a href="/news/">Back to news <Icon /></a>
       </div>
     </article>
     {related.length > 0 && <aside
@@ -80,7 +69,7 @@ const related = news.filter((item) => item.slug !== post.slug).slice(0, 2);
     >
       <div class="news-section-heading">
         <h2 id="keep-reading">A little more to explore.</h2>
-        <a href="/news/">All news <Icon /></a>
+        <a href="/news/">All news</a>
       </div>
       <div class="news-grid">
         {related.map((item) => (
@@ -92,17 +81,7 @@ const related = news.filter((item) => item.slug !== post.slug).slice(0, 2);
 </NewsLayout>
 
 <style>
-  .post-end a {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .post-end :global(svg) {
-    width: 15px;
-    height: 15px;
-  }
-  .news-back:hover,
-  .post-end a:hover {
+  .news-back:hover {
     color: var(--accent);
   }
   .news-back {
@@ -111,7 +90,7 @@ const related = news.filter((item) => item.slug !== post.slug).slice(0, 2);
     gap: 9px;
     font-size: 12px;
     color: var(--muted);
-    margin-block: 40px 48px;
+    margin-block: 28px;
   }
   .news-back :global(svg) {
     transform: rotate(180deg);
@@ -122,36 +101,24 @@ const related = news.filter((item) => item.slug !== post.slug).slice(0, 2);
     max-width: 720px;
     margin-inline: auto;
   }
+  .update-article-header {
+    margin-bottom: 24px;
+  }
   .update-article-header h1 {
-    font-size: clamp(38px, 4.6vw, 58px);
-    line-height: 1.1;
-    font-weight: 700;
-    letter-spacing: -0.04em;
-    margin-block: 22px;
+    font-size: clamp(32px, 3.5vw, 40px);
+    line-height: 1.2;
+    font-weight: 650;
+    letter-spacing: -0.03em;
+    margin: 12px 0 0;
     text-wrap: balance;
-  }
-  .update-deck {
-    font-size: 19px;
-    line-height: 1.7;
-  }
-  .post-byline {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 12px;
-    color: var(--muted);
-    margin-block: 22px 30px;
-  }
-  .post-byline :global(img) {
-    margin-left: -6px;
   }
   .sample-notice {
     font-size: 11px;
     line-height: 1.7;
     color: var(--muted);
-    padding-block: 14px;
+    padding-block: 12px;
     border-block: 1px solid var(--border);
-    margin-bottom: 34px;
+    margin-bottom: 24px;
   }
   .update-article .prose {
     font-size: 16px;
@@ -160,25 +127,9 @@ const related = news.filter((item) => item.slug !== post.slug).slice(0, 2);
   .update-article .prose :global(h2) {
     font-size: 26px;
   }
-  .post-end {
-    display: flex;
-    justify-content: space-between;
-    gap: 20px;
-    border-top: 1px solid var(--border);
-    margin-top: 52px;
-    padding-top: 24px;
-    font-size: 12px;
-    color: var(--muted);
-  }
   @media (max-width: 760px) {
     .news-back {
-      margin-block: 28px 36px;
-    }
-    .update-article-header h1 {
-      font-size: 39px;
-    }
-    .update-deck {
-      font-size: 17px;
+      margin-block: 24px;
     }
     .update-article .prose {
       font-size: 15px;
@@ -187,14 +138,8 @@ const related = news.filter((item) => item.slug !== post.slug).slice(0, 2);
       font-size: 23px;
     }
   }
-  @media (max-width: 380px) {
-    .update-article-header h1 {
-      font-size: 34px;
-    }
-  }
   @media print {
-    .news-back,
-    .post-end {
+    .news-back {
       display: none;
     }
     .update-article {

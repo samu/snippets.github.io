@@ -1,0 +1,51 @@
+---
+title: "Snippets v0.9.0"
+description:
+  "Navigation history, journaling, full-screen images, and refinements to
+  drag-and-drop and editing controls."
+date: "2025-08-28"
+kind: release
+version: "0.9.0"
+---
+
+Version 0.9.0 introduces navigation history and journaling, expands image
+support, and refines editing and drag-and-drop interactions.
+
+<ReleaseHeading id="new-features-and-improvements" kind="features">
+  New features and improvements
+</ReleaseHeading>
+
+- Prepared attribute schemas, not yet released in this version.
+- Prepared snippet containers with tables, not yet released in this version.
+- Context menu items now adjust their size automatically.
+- Introduced a new approach to drawing drag-and-drop targets.
+- Added navigation history.
+- Refined snippet references.
+- Removed the app context menu from the top-right corner.
+- Moved and restyled the sync state indicator.
+- Added a snippet edit icon in the top-right corner.
+- Improved the snippet drag indicator by delaying drag initiation.
+- Images can now be opened full screen by clicking them.
+- Added support for embedding images from the web.
+- Introduced the journal plugin.
+- Root columns on dashboards can now be dragged.
+- Improved tooltips.
+- Added tooltips to the toolbar.
+
+<ReleaseHeading id="bug-fixes" kind="fixes">
+  Bug fixes
+</ReleaseHeading>
+
+- Fixed all items becoming selected after automatic Archive cleanup.
+- Fixed errors during media uploads.
+
+<ReleaseHeading id="internal-notes" kind="internal">
+  Internal notes
+</ReleaseHeading>
+
+- Migrated from `electron-build` to `electron-forge`.
+- Removed the `-dev` suffix.
+- Introduced a development build.
+- Improved data structures.
+- Renamed `payload` to `body`.
+- Made various refinements and refactorings.

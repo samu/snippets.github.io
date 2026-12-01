@@ -1,0 +1,42 @@
+---
+import Icon from "../Icon.astro";
+
+interface Props {
+  id: string;
+  kind: "features" | "fixes" | "internal";
+}
+
+const { id, kind } = Astro.props;
+const icons = { features: "sparkles", fixes: "bug", internal: "settings-2" };
+---
+
+<h2 id={id} class:list={["release-heading", `release-heading-${kind}`]}>
+  <a class="heading-link" href={`#${id}`}>
+    <Icon name={icons[kind]} class="release-heading-icon" />
+    <span><slot /></span>
+  </a>
+</h2>
+
+<style>
+  .release-heading {
+    --release-color: light-dark(#b06a10, #f0c16d);
+  }
+  .release-heading-fixes {
+    --release-color: light-dark(#c24f68, #f39db1);
+  }
+  .release-heading-internal {
+    --release-color: light-dark(#8157b8, #c3a2eb);
+  }
+  .release-heading .heading-link {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .release-heading :global(.release-heading-icon) {
+    width: 26px;
+    height: 26px;
+    flex: 0 0 26px;
+    margin-top: 0.16em;
+    color: var(--release-color);
+  }
+</style>
