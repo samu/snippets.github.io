@@ -3,8 +3,8 @@ import LegalLayout from "../layouts/LegalLayout.astro";
 ---
 
 <LegalLayout title="Page not found · Snippets" noindex standalone>
-  <main class="legal-page">
-    <a class="wordmark" href="/"
+  <main class="legal-page not-found">
+    <a class="wordmark" href="/" aria-label="Snippets home"
       ><img
         src="/assets/note/note-open.webp"
         width="48"
@@ -12,13 +12,56 @@ import LegalLayout from "../layouts/LegalLayout.astro";
         alt=""
       /><span>Snippets</span></a
     >
-    <div class="article-header">
+    <header class="not-found-header">
       <h1 class="legal-title">This page has moved.</h1>
       <p>Let’s get you back to your notes.</p>
-    </div>
-    <p><a class="get-app" href="/">Back to the homepage</a></p>
+    </header>
+    <a class="not-found-home" href="/">Back to the homepage</a>
     <p class="legal-footerNote">
       Looking for a guide? <a href="/docs/">Explore the documentation</a>.
     </p>
   </main>
 </LegalLayout>
+
+<style>
+  .not-found {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    min-height: 100svh;
+  }
+  .not-found-header {
+    margin: 48px 0 28px;
+  }
+  .not-found-header p {
+    margin-top: 16px;
+    color: var(--muted);
+    font-size: 17px;
+    line-height: 1.65;
+  }
+  .not-found-home {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    padding: 12px 20px;
+    border: 1px solid var(--action-bg);
+    border-radius: 7px;
+    background: var(--action-bg);
+    color: var(--action-ink);
+    font-size: 14px;
+    font-weight: 550;
+    line-height: 1.5;
+    transition:
+      background 0.18s,
+      border-color 0.18s;
+  }
+  .not-found-home:hover {
+    background: var(--action-hover);
+    border-color: var(--action-hover);
+  }
+  .legal-footerNote {
+    width: 100%;
+  }
+</style>
