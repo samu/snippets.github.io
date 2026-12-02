@@ -1,0 +1,43 @@
+.not-found:where(.astro-ibpinaeu) {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-height: 100svh;
+}
+
+.not-found-header:where(.astro-ibpinaeu) {
+  margin: 48px 0 28px;
+}
+
+.not-found-header:where(.astro-ibpinaeu) p:where(.astro-ibpinaeu) {
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.65;
+}
+
+.not-found-home:where(.astro-ibpinaeu) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 12px 20px;
+  border: 1px solid var(--action-bg);
+  border-radius: 7px;
+  background: var(--action-bg);
+  color: var(--action-ink);
+  font-size: 14px;
+  font-weight: 550;
+  line-height: 1.5;
+  transition: background .18s, border-color .18s;
+}
+
+.not-found-home:where(.astro-ibpinaeu):hover {
+  background: var(--action-hover);
+  border-color: var(--action-hover);
+}
+
+.legal-footerNote:where(.astro-ibpinaeu) {
+  width: 100%;
+}
