@@ -245,8 +245,10 @@ Markdown headings, lists, links and images work as usual.
 
 - `kind` is `blog`, `announcement`, or `release`; each gets its own label and
   accent color.
-- Quote the date and use `YYYY-MM-DD`. Entries are published when the site is
-  built; dates control ordering, not scheduled publication.
+- Quote the date and use `YYYY-MM-DD`, or `YYYY-MM-DDTHH:mm:ssZ` for an exact
+  UTC time. For example, `2026-12-03T19:00:00Z` is 8 p.m. in Zurich. The feed
+  preserves the time for the app’s cut-off checks. Entries are published when
+  the site is built; dates control ordering, not scheduled publication.
 - `version` is optional for release notes. Quote it, for example `"0.22.0"`.
 - `sample: true` adds a visible sample label and a noindex tag. Remove it when
   replacing the examples with real content.

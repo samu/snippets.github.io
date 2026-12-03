@@ -25,22 +25,20 @@ const panels = await Promise.all(
   <div class="comparison-grid">
     {panels.map(({ label, images }) => <div class="comparison-panel">
       <p class="comparison-label">{label}</p>
-      {images.map(({ theme, image }) => <a
-        class:list={["image-link", `theme-${theme}`]}
-        href={image.src}
-        target="_blank"
-        rel="noopener"
-        aria-label={`Open full-size image: ${subject}, ${label.toLowerCase()} the redesign, ${theme} theme`}
-        ><img
+      {images.map(({ theme, image }) => <div
+        class:list={["screenshot-frame", `theme-${theme}`]}
+      >
+        <img
           {...image.attributes}
           src={image.src}
           alt={`${subject} ${label === "Before" ? "before" : "after"} the redesign in the ${theme} theme`}
           loading="lazy"
           decoding="async"
-      /></a>)}
+        />
+      </div>)}
     </div>)}
   </div>
-  <figcaption>{caption} Select a screenshot to see it at full size.</figcaption>
+  <figcaption>{caption}</figcaption>
 </figure>
 
 <style>
@@ -66,24 +64,16 @@ const panels = await Promise.all(
     font-weight: 600;
     color: var(--muted);
   }
-  .image-link {
+  .screenshot-frame {
     display: block;
     border: 1px solid var(--screenshot-edge);
     border-radius: 10px;
     overflow: hidden;
-    cursor: zoom-in;
   }
-  .image-link img {
+  .screenshot-frame img {
     display: block;
     width: 100%;
     height: auto;
-  }
-  .image-link:hover {
-    border-color: var(--accent);
-  }
-  .image-link:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 5px;
   }
   @media (max-width: 760px) {
     .screenshot-comparison {

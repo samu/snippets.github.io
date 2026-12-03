@@ -1,0 +1,177 @@
+---
+import { Image } from "astro:assets";
+import reverseIsometric from "../../../media/news/redesign/logo-reverse-isometric.png";
+---
+
+<div class="logo-study">
+  <div class="fold-overview">
+    <figure class="fold-render">
+      <Image
+        src={reverseIsometric}
+        width={768}
+        format="webp"
+        alt="A reverse isometric view of the Snippets paper model in Blender, with a lifted corner, blue underside, and a soft shadow"
+        loading="lazy"
+        decoding="async"
+      />
+      <figcaption>Reverse isometric view.</figcaption>
+    </figure>
+    <section class="fold-profile" aria-label="The curl profile">
+      <p class="formula-label">The curl profile</p>
+      <math
+        display="block"
+        aria-label="Theta of s equals a times theta max times s over L to the power p"
+      >
+        <mrow>
+          <mi>θ</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>=</mo>
+          <mi>a</mi><msub><mi>θ</mi><mtext>max</mtext></msub>
+          <msup>
+            <mrow>
+              <mo>(</mo><mfrac><mi>s</mi><mi>L</mi></mfrac><mo>)</mo>
+            </mrow>
+            <mi>p</mi>
+          </msup>
+        </mrow>
+      </math>
+      <dl class="formula-key">
+        <div>
+          <dt><var>p</var></dt>
+          <dd>Controls how gradually the curl develops.</dd>
+        </div>
+        <div>
+          <dt><var>a</var></dt>
+          <dd>The bend amount: 0 is flat, 1 is fully curled.</dd>
+        </div>
+        <div>
+          <dt><var>s</var>/<var>L</var></dt>
+          <dd>The position along the bend, from its start to the tip.</dd>
+        </div>
+        <div>
+          <dt><var>θ</var><sub>max</sub></dt>
+          <dd>The tip’s angle when fully curled.</dd>
+        </div>
+      </dl>
+    </section>
+  </div>
+  <section class="fold-coordinates" aria-label="From angle to shape">
+    <p class="formula-label">From angle to shape</p>
+    <div class="coordinate-formulas">
+      <math
+        display="block"
+        aria-label="x of s equals the integral from zero to s of cosine theta of u, d u"
+      >
+        <mrow>
+          <mi>x</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>=</mo>
+          <msubsup><mo>∫</mo><mn>0</mn><mi>s</mi></msubsup>
+          <mi mathvariant="normal">cos</mi><mo>&#x2061;</mo>
+          <mi>θ</mi><mo stretchy="false">(</mo><mi>u</mi><mo stretchy="false">)</mo>
+          <mspace width="0.2em" /><mi mathvariant="normal">d</mi><mi>u</mi>
+        </mrow>
+      </math>
+      <math
+        display="block"
+        aria-label="z of s equals the integral from zero to s of sine theta of u, d u"
+      >
+        <mrow>
+          <mi>z</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>=</mo>
+          <msubsup><mo>∫</mo><mn>0</mn><mi>s</mi></msubsup>
+          <mi mathvariant="normal">sin</mi><mo>&#x2061;</mo>
+          <mi>θ</mi><mo stretchy="false">(</mo><mi>u</mi><mo stretchy="false">)</mo>
+          <mspace width="0.2em" /><mi mathvariant="normal">d</mi><mi>u</mi>
+        </mrow>
+      </math>
+    </div>
+    <p class="formula-explanation">
+      These integrals trace the paper’s cross-section from its bend angle.
+      Because <var>s</var> measures distance along the sheet, its length stays
+      fixed as it bends. The renderer calculates these integrals in 1,600 small
+      steps.
+    </p>
+  </section>
+</div>
+
+<style>
+  .logo-study {
+    margin: 36px 0 44px;
+  }
+  .fold-overview {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: 32px;
+  }
+  .fold-render {
+    margin: 0;
+  }
+  .logo-study :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+  }
+  .logo-study .formula-label {
+    margin: 0 0 18px;
+    color: var(--heading);
+    font-size: 13px;
+    font-weight: 600;
+  }
+  math {
+    margin: 0;
+    color: var(--heading);
+    font-size: 26px;
+  }
+  .formula-key {
+    display: grid;
+    gap: 12px;
+    margin: 24px 0 0;
+    font-size: 12px;
+    line-height: 1.6;
+  }
+  .formula-key > div {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: 10px;
+  }
+  .formula-key dt {
+    color: var(--heading);
+    font-size: 15px;
+  }
+  .formula-key dd {
+    margin: 0;
+    color: var(--muted);
+  }
+  .fold-coordinates {
+    margin-top: 28px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+  }
+  .coordinate-formulas {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 24px 40px;
+  }
+  .coordinate-formulas math {
+    font-size: 24px;
+  }
+  .logo-study .formula-explanation {
+    max-width: 580px;
+    margin: 22px auto 0;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+  }
+  @media (max-width: 600px) {
+    .fold-overview {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+    .fold-render {
+      max-width: 400px;
+      margin-inline: auto;
+    }
+    .formula-key {
+      font-size: 13px;
+    }
+  }
+</style>

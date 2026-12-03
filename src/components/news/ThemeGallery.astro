@@ -1,0 +1,90 @@
+---
+import type { ImageMetadata } from "astro";
+import { Image } from "astro:assets";
+
+const screenshots = import.meta.glob<ImageMetadata>(
+  "/media/screenshots/landing-page/themes/*.png",
+  { eager: true, import: "default" },
+);
+const themeIds = [
+  "porcelain",
+  "ink",
+  "cherry-blossom",
+  "espresso",
+  "tidal",
+  "daybreak",
+  "orchid",
+  "linen",
+  "prism",
+  "lava",
+  "chai",
+  "carbon",
+  "lantern",
+  "solarized-light",
+  "graphite",
+  "dusk",
+];
+const themes = themeIds.map((id) => {
+  const source =
+    screenshots[`/media/screenshots/landing-page/themes/${id}.png`];
+  const name = id
+    .split("-")
+    .map((word) => word[0].toUpperCase() + word.slice(1))
+    .join(" ");
+  return { name, source };
+});
+---
+
+<figure class="theme-mosaic" aria-label="All 16 Snippets themes">
+  {themes.map(({ name, source }) => (
+    <Image
+      src={source}
+      alt={`Snippets in the ${name} theme`}
+      title={name}
+      format="webp"
+      widths={[320, 640]}
+      sizes="(max-width: 760px) calc((100vw - 40px) / 2), (max-width: 1160px) calc((100vw - 80px) / 4), 270px"
+      loading="lazy"
+      decoding="async"
+    />
+  ))}
+</figure>
+
+<style>
+  .theme-mosaic {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0;
+    width: min(1080px, calc(100vw - 80px));
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+    margin: 32px 0 44px;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .theme-mosaic :global(img) {
+    display: block;
+    min-width: 0;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1150 / 675;
+    object-fit: cover;
+  }
+  @media (max-width: 760px) {
+    .theme-mosaic {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      width: 100%;
+      position: static;
+      transform: none;
+    }
+  }
+  @media print {
+    .theme-mosaic {
+      width: 100%;
+      position: static;
+      transform: none;
+      break-inside: avoid;
+    }
+  }
+</style>
