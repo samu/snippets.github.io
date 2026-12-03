@@ -9,10 +9,12 @@
 }
 
 .logo-panel:where(.astro-fxkpicoe) {
+  display: grid;
+  grid-template-rows: auto 1fr;
   padding: 20px;
   border: 1px solid var(--border);
   border-radius: 12px;
-  background: var(--paper);
+  background: light-dark(#fff, var(--paper));
 }
 
 .comparison-label:where(.astro-fxkpicoe) {
@@ -40,6 +42,7 @@
 
 .logo-stage:where(.astro-fxkpicoe) .logo-after {
   width: min(100%, 192px);
+  border-radius: 22%;
 }
 
 @media (width <= 480px) {
@@ -81,27 +84,17 @@
   color: var(--muted);
 }
 
-.image-link:where(.astro-7ngupjbo) {
+.screenshot-frame:where(.astro-7ngupjbo) {
   display: block;
   border: 1px solid var(--screenshot-edge);
   border-radius: 10px;
   overflow: hidden;
-  cursor: zoom-in;
 }
 
-.image-link:where(.astro-7ngupjbo) img:where(.astro-7ngupjbo) {
+.screenshot-frame:where(.astro-7ngupjbo) img:where(.astro-7ngupjbo) {
   display: block;
   width: 100%;
   height: auto;
-}
-
-.image-link:where(.astro-7ngupjbo):hover {
-  border-color: var(--accent);
-}
-
-.image-link:where(.astro-7ngupjbo):focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 5px;
 }
 
 @media (width <= 760px) {
