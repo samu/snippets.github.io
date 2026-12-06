@@ -5,9 +5,6 @@ import PostCard from "../../components/news/PostCard.astro";
 import Icon from "../../components/Icon.astro";
 import Figure from "../../components/docs/Figure.astro";
 import Callout from "../../components/docs/Callout.astro";
-import LogoComparison from "../../components/news/LogoComparison.astro";
-import ScreenshotComparison from "../../components/news/ScreenshotComparison.astro";
-import AppStoreButton from "../../components/news/AppStoreButton.astro";
 import ReleaseHeading from "../../components/news/ReleaseHeading.astro";
 import { news } from "../../data/news";
 export function getStaticPaths() {
@@ -55,9 +52,6 @@ const related = news.filter((item) => item.slug !== post.slug).slice(0, 2);
           components={{
             Figure,
             Callout,
-            LogoComparison,
-            ScreenshotComparison,
-            AppStoreButton,
             ReleaseHeading,
           }}
         />

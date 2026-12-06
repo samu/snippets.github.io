@@ -268,12 +268,26 @@ Markdown headings, lists, links and images work as usual.
   in posts. Put screenshots in `media/screenshots/` and reference them as
   described below. Videos and other files served unchanged belong in
   `public/assets/`.
-- `<LogoComparison />` and
-  `<ScreenshotComparison before="…" after="…" subject="…" caption="…" />`
-  display the redesign comparisons. Screenshot paths are folders under
-  `media/screenshots/`, each containing `light.png` and `dark.png`. The layout
-  stacks on mobile; image links open full-size copies. The historical asset
-  sources are recorded in `media/news/redesign/SOURCES.md`.
+
+Shared news components live directly in `src/components/news/`: `PostCard`,
+`PostMeta`, and `ReleaseHeading`. Components made for a particular post belong
+in `src/components/news/posts/<post-slug>/` and are imported directly by that
+post’s MDX file. Keep these out of the shared route’s `components` mapping.
+
+For example, `posts/snippets-on-the-app-store/` contains the announcement’s App
+Store button, logo comparisons and study, note animation, screenshot comparison,
+and theme gallery. Its
+`<ScreenshotComparison before="…" after="…" subject="…" caption="…" />` takes
+screenshot folders under `media/screenshots/`, each containing `light.png` and
+`dark.png`. The screenshot comparison stacks on mobile, and the images are not
+clickable.
+
+Group images by the same post slug: logos, renders, and animations go in
+`media/news/<post-slug>/`; screenshot comparisons go in
+`media/screenshots/news/<post-slug>/` so the existing screenshot loader can find
+them. Keep asset provenance in the post’s `media/news/<post-slug>/SOURCES.md`.
+Images shared with the homepage, such as the theme gallery screenshots, stay in
+their existing shared folders.
 
 The iPhone App Store URL is stored as `iosAppStoreUrl` in
 `src/data/release.json`. Both homepage download links and `<AppStoreButton />`

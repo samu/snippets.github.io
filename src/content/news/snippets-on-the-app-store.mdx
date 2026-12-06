@@ -7,116 +7,131 @@ date: "2026-11-14"
 kind: announcement
 draft: true
 cover:
-  light: news/redesign/tasks-after/light.png
-  dark: news/redesign/tasks-after/dark.png
+  light: news/snippets-on-the-app-store/tasks-after/light.png
+  dark: news/snippets-on-the-app-store/tasks-after/dark.png
   alt:
     "The redesigned Snippets task dashboard with notes, priorities, and due
     dates"
 ---
 
-import LogoStudy from "../../components/news/LogoStudy.astro";
-import ThemeGallery from "../../components/news/ThemeGallery.astro";
+import AppStoreButton from "../../components/news/posts/snippets-on-the-app-store/AppStoreButton.astro";
+import LogoComparison from "../../components/news/posts/snippets-on-the-app-store/LogoComparison.astro";
+import LogoStudy from "../../components/news/posts/snippets-on-the-app-store/LogoStudy.astro";
+import NoteAnimation from "../../components/news/posts/snippets-on-the-app-store/NoteAnimation.astro";
+import ScreenshotComparison from "../../components/news/posts/snippets-on-the-app-store/ScreenshotComparison.astro";
+import ThemeGallery from "../../components/news/posts/snippets-on-the-app-store/ThemeGallery.astro";
 
 **Snippets is now available for iPhone on the App Store.** You can take your
 notes and tasks with you, whether you’re capturing something on the go or
 picking up work you started at your desk.
 
 This launch comes with a complete redesign, a new logo, and a rebuilt website.
-Here’s what has changed, and where we’re heading next.
+Here’s what has changed, and what’s coming next.
 
 <AppStoreButton />
 
-## A new logo
+## A new logo, made with AI
 
-The old logo goes back six years. We drew it in Sketch, back when using AI for
-something like this wasn’t even a consideration. This one was made entirely with
-AI, including the Blender model and the renders.
+The original logo was tediously drawn by hand in an app called Sketch more than
+six years ago. Those were the good old days, when AI seemed more likely to waste
+your time than take your job. Today, the world looks different. AI seems
+terrifying at times, but it can also be incredibly useful. For the new logo, it
+took care of almost everything: building the model in Blender and working out
+the math to get the shapes right.
 
-We had a fairly clear picture in mind: the same folded note, with a silver face
-and a deep blue underside, now in 3D. Getting it to look the way we wanted took
-a couple of hours of back-and-forth. We supplied the direction and asked for
-refinements; AI did the actual work. It’s satisfying to look at the result and
-see the thing we’d pictured.
+The logo had been around for years - it just needed to look a bit sharper. AI
+handled the execution, with human direction and feedback guiding each revision.
+It took a couple of days of iteration and refinement to get the renders right.
 
 <LogoComparison />
 
-If you’re curious about what’s underneath that render, it’s a sheet of paper
-whose curl is defined by a power curve. We wanted most of the face to stay flat,
-with a tighter turn near the corner. The exponent _p_ in the first equation
-controls exactly that. Turn it up and the paper stays flat for longer before
-curling; turn it down and more of the sheet bends. Quite a lot of the shape
-comes down to that one number.
+Behind the finished icon is a 3D model of a sheet of paper. Some clever math
+calculates the coordinates of every vertex at any stage of the fold. That means
+the same model can produce every frame of the opening animation on the homepage.
+A power curve controls how the paper bends. Its exponent, _p_, determines where
+the bend tightens: turn it up and the paper stays flat for longer; turn it down
+and the curl spreads further across the sheet.
 
-Then there’s the length of the paper. It has to stay the same when the note
-opens, or the whole thing stretches. The renderer calculates the two integrals
-in small, fixed-length steps along the bend. In mathematical terms, that
-preserves the arc length. In the animation, it means the paper can curl and
-flatten without changing size.
+For the curious, here’s the math behind the shape. The paper has to keep its
+length as it bends. The first equation below describes the bend angle, and the
+two integrals turn that angle into coordinates along the sheet. The renderer
+calculates these in 1,600 small steps, all the same length. That’s arc-length
+preservation: the note can open and close without stretching or shrinking in the
+process.
 
 <LogoStudy />
 
-You can see it opening on the [homepage](/). The _a_ in the formula lets the
-renderer open and close the curl: flat at zero, fully curled at one. Different
-positions are rendered as frames, and scrolling moves through them. We use a
-lighter blue and sharper corners on the website, and a rounder shape with a
-deeper blue for the app icon, both from the same model.
+For the [homepage animation](/), the _a_ in the formula controls how far the
+note is curled: zero is flat, one is fully curled. The renderer produces frames
+at different positions, and scrolling takes you through them. So the note you
+open on the website and the icon on your phone come from the same model, with a
+few adjustments: sharper corners and a lighter blue for the website, rounder
+corners and a deeper blue for the app.
+
+<NoteAnimation />
 
 ## A complete redesign
 
-The editor and a full task table ask for different layouts. We wanted the
-redesign to reflect that: more space for writing, tighter layouts for scanning,
-and fewer boxes around your content.
+The redesign runs through the whole app, from the editor to the settings pages.
+There’s more room for writing, fewer boxes around your content, and finer
+control over the colors that make up each theme.
 
 ### Spacing and typography
 
-The editor now has more line height, and navigation items have more room between
-them. We also reduced the default font size from **16px to 14px**. The smaller
-type lets us add that extra spacing without making the whole interface feel
-oversized.
+The default font size has dropped from **16px to 14px**, while the text editor
+has more space between lines. The navigation sidebar gives items more room, too.
+Smaller type and more generous spacing make longer notes easier to read without
+making the interface feel oversized.
 
 <ScreenshotComparison
-  before="news/redesign/editor-before"
-  after="news/redesign/editor-after"
+  before="news/snippets-on-the-app-store/editor-before"
+  after="news/snippets-on-the-app-store/editor-after"
   subject="The Snippets rich-text editor"
   caption="The same journal entry, before and after the redesign."
 />
 
 ### Lists, tables, and attributes
 
-For lists and tables, we went the other way: more compact, particularly when
-you’re scanning a lot of entries. Their separate background panels are gone, so
-the content sits directly on the page. Attributes lost their borders and some of
-the rounding, too.
+Lists and tables are more compact, so more rows fit on screen. Their separate
+background panels are gone; the content now sits directly on the page.
+
+Attributes have lost their borders and some of the rounding on their corners.
+Dates, tags, and other details are still there, with less of a box around each
+one.
 
 <ScreenshotComparison
-  before="news/redesign/tasks-before"
-  after="news/redesign/tasks-after"
+  before="news/snippets-on-the-app-store/tasks-before"
+  after="news/snippets-on-the-app-store/tasks-after"
   subject="The Snippets task dashboard"
   caption="A task dashboard with open, upcoming, and completed work, before and after the redesign."
 />
 
 ### Controls and contrast
 
-We wanted controls to feel more responsive under the pointer. Icons now have
-background fills that change on hover, so you can see what you’re about to
-click. We also revisited the colors for better contrast between text, controls,
+Icons now have background fills for both their normal and hovered states. Move
+the pointer over an icon button and its background changes, making it easier to
+see what’s about to be clicked.
+
+The colors have also been adjusted for better contrast between text, controls,
 and the page behind them.
 
-### More control over themes
+### New themes
 
-Themes were a big reason for rethinking the UI. We wanted more freedom to choose
-colors for individual controls, so we introduced more styling categories. That
-lets us adjust different parts of the app separately and check how the whole
-palette works together.
+The redesign also comes with a new set of themes. Getting the colors to work
+together took quite a bit of fine-tuning, especially when it came to contrast
+and readability. The aim was to have enough variety that you can find something
+you actually like looking at, whether you’re working in a bright room or sitting
+at your desk late at night.
 
-You can now choose from **16 themes: 8 light and 8 dark**, available with Pro.
+You can now choose from **16 themes: 8 light and 8 dark**, available with the
+Pro license.
 
 <ThemeGallery />
 
 ### Redesigned settings
 
-We’ve carried the redesign through to settings, restructuring the pages and
-updating their layouts and controls to match the rest of the app.
+The settings pages have been reorganized, with new layouts and the same
+typography, spacing, and controls as the rest of the app.
 
 ## A new website and documentation
 
@@ -124,31 +139,30 @@ The website now shows more of the app itself. You can explore the editor, task
 management, journaling, and flashcards through actual workspaces, then follow
 links to the relevant guides.
 
-We’ve also reorganized the [documentation](/docs/) so you can go straight to a
-feature or start with the basics. And this News section gives announcements,
-release notes, and longer articles a permanent home.
+The reorganized [documentation](/docs/) lets you go straight to a feature or
+start with the basics. This News section brings announcements, release notes,
+and longer articles together in one place.
 
 ## What’s next
 
-We want Snippets to become the productivity app you can use for studying,
-planning, and organizing daily life. To get there, we’re focusing on how its
-features work together as well as what each one can do:
+The next phase focuses on making Snippets more useful for studying, planning,
+and organizing daily life. Better connections between its features are a big
+part of that. Plans include:
 
-- **MCP and AI integration.** Add MCP support to connect Snippets with AI tools,
+- **MCP and AI integration.** MCP support to connect Snippets with AI tools,
   alongside AI features within the app. All AI features will be optional and
   opt-in.
 - **Everyday improvements.** Lots of small fixes and refinements to make
   existing features more reliable and easier to use.
-- **Better connections between use cases.** We want the pieces to work better
-  together: flashcards with your notes, recipes with grocery lists, and goals
-  with tasks. We’ll also keep improving task management and personal catalogs,
-  such as book and movie lists.
+- **Better connections between use cases.** Closer integration between
+  flashcards and notes, recipes and grocery lists, and goals and tasks.
+  Improvements to task management and personal catalogs, such as book and movie
+  lists, are also planned.
 - **Calendar and scheduling.** A calendar view and more ways to schedule tasks
   and plan your time.
 
-We’ll share progress here as these take shape.
+Future posts in News will cover these developments as they take shape.
 
-If you’re new to Snippets, [take a look at what it can do](/#features). If
-you’ve been using it for a while, we’d love to
-[hear what you think](mailto:support@snippets.ch) of the new design and the
+Explore [what Snippets can do](/#features), or
+[share your feedback](mailto:support@snippets.ch) on the new design and the
 iPhone app.

@@ -1,11 +1,11 @@
 ---
 import { getImage } from "astro:assets";
-import { getScreenshot } from "../../lib/screenshots";
+import { getScreenshot } from "../../../../lib/screenshots";
 const { before, after, subject, caption } = Astro.props;
 const panels = await Promise.all(
   [
     { label: "Before", src: before },
-    { label: "Now", src: after },
+    { label: "After", src: after },
   ].map(async ({ label, src }) => ({
     label,
     images: await Promise.all(

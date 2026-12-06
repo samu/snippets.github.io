@@ -1,0 +1,32 @@
+---
+import animation from "../../../../../media/news/snippets-on-the-app-store/logo-unfolding.gif?url";
+import still from "../../../../../media/news/snippets-on-the-app-store/logo-unfolding-still.webp?url";
+---
+
+<figure class="note-animation">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset={still} />
+    <img
+      src={animation}
+      width="480"
+      height="480"
+      alt="The Snippets paper note folding and unfolding"
+      loading="lazy"
+      decoding="async"
+    />
+  </picture>
+  <figcaption>The note animation from the homepage</figcaption>
+</figure>
+
+<style>
+  .note-animation {
+    width: min(100%, 320px);
+    margin: 32px auto 44px;
+  }
+  .note-animation img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+  }
+</style>

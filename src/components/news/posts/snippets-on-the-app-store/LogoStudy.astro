@@ -1,10 +1,22 @@
 ---
 import { Image } from "astro:assets";
-import reverseIsometric from "../../../media/news/redesign/logo-reverse-isometric.png";
+import reverseIsometric from "../../../../../media/news/snippets-on-the-app-store/logo-reverse-isometric.png";
+import reverseIsometricCad from "../../../../../media/news/snippets-on-the-app-store/logo-reverse-isometric-cad.png";
 ---
 
 <div class="logo-study">
-  <div class="fold-overview">
+  <div class="fold-renders">
+    <figure class="fold-render">
+      <Image
+        src={reverseIsometricCad}
+        width={768}
+        format="webp"
+        alt="A reverse isometric mesh view of the paper model, showing a cyan surface grid and highlighted edges"
+        loading="lazy"
+        decoding="async"
+      />
+      <figcaption>The paper’s mesh, made up of vertices</figcaption>
+    </figure>
     <figure class="fold-render">
       <Image
         src={reverseIsometric}
@@ -14,14 +26,17 @@ import reverseIsometric from "../../../media/news/redesign/logo-reverse-isometri
         loading="lazy"
         decoding="async"
       />
-      <figcaption>Reverse isometric view.</figcaption>
+      <figcaption>The final render</figcaption>
     </figure>
+  </div>
+  <div class="fold-math">
     <section class="fold-profile" aria-label="The curl profile">
-      <p class="formula-label">The curl profile</p>
-      <math
-        display="block"
-        aria-label="Theta of s equals a times theta max times s over L to the power p"
-      >
+      <div>
+        <p class="formula-label">The curl profile</p>
+        <math
+          display="block"
+          aria-label="Theta of s equals a times theta max times s over L to the power p"
+        >
         <mrow>
           <mi>θ</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>=</mo>
           <mi>a</mi><msub><mi>θ</mi><mtext>max</mtext></msub>
@@ -33,6 +48,7 @@ import reverseIsometric from "../../../media/news/redesign/logo-reverse-isometri
           </msup>
         </mrow>
       </math>
+      </div>
       <dl class="formula-key">
         <div>
           <dt><var>p</var></dt>
@@ -52,14 +68,13 @@ import reverseIsometric from "../../../media/news/redesign/logo-reverse-isometri
         </div>
       </dl>
     </section>
-  </div>
-  <section class="fold-coordinates" aria-label="From angle to shape">
-    <p class="formula-label">From angle to shape</p>
-    <div class="coordinate-formulas">
-      <math
-        display="block"
-        aria-label="x of s equals the integral from zero to s of cosine theta of u, d u"
-      >
+    <section class="fold-coordinates" aria-label="From angle to shape">
+      <p class="formula-label">From angle to shape</p>
+      <div class="coordinate-formulas">
+        <math
+          display="block"
+          aria-label="x of s equals the integral from zero to s of cosine theta of u, d u"
+        >
         <mrow>
           <mi>x</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>=</mo>
           <msubsup><mo>∫</mo><mn>0</mn><mi>s</mi></msubsup>
@@ -68,10 +83,10 @@ import reverseIsometric from "../../../media/news/redesign/logo-reverse-isometri
           <mspace width="0.2em" /><mi mathvariant="normal">d</mi><mi>u</mi>
         </mrow>
       </math>
-      <math
-        display="block"
-        aria-label="z of s equals the integral from zero to s of sine theta of u, d u"
-      >
+        <math
+          display="block"
+          aria-label="z of s equals the integral from zero to s of sine theta of u, d u"
+        >
         <mrow>
           <mi>z</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>=</mo>
           <msubsup><mo>∫</mo><mn>0</mn><mi>s</mi></msubsup>
@@ -80,27 +95,39 @@ import reverseIsometric from "../../../media/news/redesign/logo-reverse-isometri
           <mspace width="0.2em" /><mi mathvariant="normal">d</mi><mi>u</mi>
         </mrow>
       </math>
-    </div>
-    <p class="formula-explanation">
-      These integrals trace the paper’s cross-section from its bend angle.
-      Because <var>s</var> measures distance along the sheet, its length stays
-      fixed as it bends. The renderer calculates these integrals in 1,600 small
-      steps.
-    </p>
-  </section>
+      </div>
+      <p class="formula-explanation">
+        These integrals trace the paper’s cross-section from its bend angle.
+        Because <var>s</var> measures distance along the sheet, its length stays
+        fixed as it bends. The renderer calculates these integrals in 1,600
+        small steps.
+      </p>
+    </section>
+  </div>
 </div>
 
 <style>
   .logo-study {
     margin: 36px 0 44px;
   }
-  .fold-overview {
+  .fold-renders {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: center;
-    gap: 32px;
+    gap: 16px;
+  }
+  .fold-math {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 40px;
+    margin-top: 36px;
+  }
+  .fold-profile,
+  .fold-coordinates {
+    min-width: 0;
   }
   .fold-render {
+    min-width: 0;
     margin: 0;
   }
   .logo-study :global(img) {
@@ -140,35 +167,27 @@ import reverseIsometric from "../../../media/news/redesign/logo-reverse-isometri
     margin: 0;
     color: var(--muted);
   }
-  .fold-coordinates {
-    margin-top: 28px;
-    padding-top: 24px;
-    border-top: 1px solid var(--border);
-  }
   .coordinate-formulas {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 24px 40px;
+    display: grid;
+    justify-items: center;
+    gap: 18px;
   }
   .coordinate-formulas math {
     font-size: 24px;
   }
   .logo-study .formula-explanation {
-    max-width: 580px;
-    margin: 22px auto 0;
+    margin: 22px 0 0;
     color: var(--muted);
     font-size: 13px;
     line-height: 1.7;
   }
   @media (max-width: 600px) {
-    .fold-overview {
-      grid-template-columns: 1fr;
-      gap: 28px;
+    .fold-renders {
+      gap: 12px;
     }
-    .fold-render {
-      max-width: 400px;
-      margin-inline: auto;
+    .fold-math {
+      grid-template-columns: 1fr;
+      gap: 32px;
     }
     .formula-key {
       font-size: 13px;
