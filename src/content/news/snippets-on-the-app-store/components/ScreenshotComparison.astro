@@ -1,6 +1,9 @@
 ---
 import { getImage } from "astro:assets";
-import { getScreenshot } from "../../../../lib/screenshots";
+const screenshots = import.meta.glob("../media/**/*.png", {
+  eager: true,
+  import: "default",
+});
 const { before, after, subject, caption } = Astro.props;
 const panels = await Promise.all(
   [
@@ -12,7 +15,7 @@ const panels = await Promise.all(
       ["light", "dark"].map(async (theme) => ({
         theme,
         image: await getImage({
-          src: await getScreenshot(`${src}/${theme}.png`),
+          src: screenshots[`../media/${src}/${theme}.png`],
           format: "webp",
         }),
       })),

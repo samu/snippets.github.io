@@ -1,7 +1,7 @@
 ---
 import Icon from "../Icon.astro";
 import PostMeta from "./PostMeta.astro";
-import Screenshot from "../Screenshot.astro";
+import { Image } from "astro:assets";
 const { post, featured = false } = Astro.props;
 ---
 
@@ -21,16 +21,18 @@ const { post, featured = false } = Astro.props;
   {featured && post.cover ? (
     <div class="update-cover">
       <div class="cover-window">
-        <Screenshot
+        <Image
           class={post.cover.dark ? "theme-light" : undefined}
           src={post.cover.light}
+          format="webp"
           alt={post.cover.alt}
           loading="eager"
         />
         {post.cover.dark && (
-          <Screenshot
+          <Image
             class="theme-dark"
             src={post.cover.dark}
+            format="webp"
             alt={post.cover.alt}
             loading="eager"
           />

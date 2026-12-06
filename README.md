@@ -43,7 +43,7 @@ keep dev/preview in the foreground. Stop background servers with
 | ----------------------------------------------- | -------------------------------------------------------- |
 | `src/pages/`, `src/layouts/`, `src/components/` | Routes, layouts, sections and their scoped styles        |
 | `src/content/docs/`                             | MDX guides with title, description and draft metadata    |
-| `src/content/news/`                             | Blog posts, announcements and release notes in MDX       |
+| `src/content/news/`                             | Article folders with MDX, local components and media     |
 | `src/data/doc-navigation.json`                  | Guide grouping and order; include every MDX guide        |
 | `src/data/release.json`                         | App version and iPhone App Store URL for download links  |
 | `src/styles/`                                   | Shared foundations, themes, prose and reveal effects     |
@@ -224,9 +224,26 @@ contract and app migration notes live in `snippets-supabase/docs/analytics.md`.
 
 ## Writing news
 
-Add an MDX file to `src/content/news/`. Its filename becomes the URL:
-`a-new-idea.mdx` is published at `/news/a-new-idea/`. The News page lists
-entries newest first and gives the latest one the featured position.
+Create a folder in `src/content/news/` with an `index.mdx` file inside it. The
+folder name becomes the URL: `a-new-idea/index.mdx` is published at
+`/news/a-new-idea/`. The News page lists entries newest first and gives the
+latest one the featured position. Each article keeps its own components and
+media alongside its text:
+
+```text
+src/content/news/
+  a-new-idea/
+    index.mdx
+    components/
+      CustomFigure.astro
+    media/
+      example.png
+  v0-22-0/
+    index.mdx
+```
+
+Only `*/index.mdx` files are loaded as articles. A text-only release note needs
+just its `index.mdx` file.
 
 ```mdx
 ---
@@ -260,32 +277,31 @@ Markdown headings, lists, links and images work as usual.
   this while its entries are fictional; replace them with verified changes
   before publishing.
 - An optional `cover` supplies the featured image: `light`, optional `dark`, and
-  `alt`. Image paths are relative to `media/screenshots/`, for example
-  `landing-page/friday/light.png`. Dimensions come from the PNGs. The App Store
-  announcement shows the format. Without a cover, the feature uses the entry
-  type’s icon.
-- The same `<Figure>` and `<Callout>` components used in the docs are available
-  in posts. Put screenshots in `media/screenshots/` and reference them as
-  described below. Videos and other files served unchanged belong in
-  `public/assets/`.
+  `alt`. Image paths are relative to the article’s folder and point into its
+  `media/` directory, for example `media/tasks-after/light.png`. The news loader
+  resolves these to Astro image metadata, so dimensions and optimized WebPs are
+  generated automatically. Missing cover images fail the build. Without a cover,
+  the feature uses the entry type’s icon.
+- Put article-specific images in its `media/` folder. Use Markdown image syntax
+  such as `![Description](./media/example.png)`, or import images into a local
+  Astro component. The shared `<Callout>` and `<ReleaseHeading>` components are
+  available without imports; `<Figure>` is also available for screenshots
+  already shared with the docs or homepage.
 
 Shared news components live directly in `src/components/news/`: `PostCard`,
-`PostMeta`, and `ReleaseHeading`. Components made for a particular post belong
-in `src/components/news/posts/<post-slug>/` and are imported directly by that
-post’s MDX file. Keep these out of the shared route’s `components` mapping.
+`PostMeta`, and `ReleaseHeading`. Components made for a particular post live in
+its `components/` folder and are imported by `index.mdx`, for example
+`import LogoStudy from "./components/LogoStudy.astro"`. Keep these out of the
+shared route’s `components` mapping.
 
-For example, `posts/snippets-on-the-app-store/` contains the announcement’s App
-Store button, logo comparisons and study, note animation, screenshot comparison,
-and theme gallery. Its
+For example, `src/content/news/snippets-on-the-app-store/` contains the
+announcement, its App Store button, logo comparisons and study, note animation,
+screenshot comparison, theme gallery, and media. Its
 `<ScreenshotComparison before="…" after="…" subject="…" caption="…" />` takes
-screenshot folders under `media/screenshots/`, each containing `light.png` and
-`dark.png`. The screenshot comparison stacks on mobile, and the images are not
-clickable.
+screenshot folder names such as `editor-before` and `editor-after`, relative to
+the article’s `media/` directory. Each contains `light.png` and `dark.png`. The
+screenshot comparison stacks on mobile, and images are not clickable.
 
-Group images by the same post slug: logos, renders, and animations go in
-`media/news/<post-slug>/`; screenshot comparisons go in
-`media/screenshots/news/<post-slug>/` so the existing screenshot loader can find
-them. Keep asset provenance in the post’s `media/news/<post-slug>/SOURCES.md`.
 Images shared with the homepage, such as the theme gallery screenshots, stay in
 their existing shared folders.
 
@@ -301,9 +317,9 @@ throughout the site, including a native disclosure menu on mobile.
 
 `src/pages/news.json.js` generates `/news.json` from the published articles,
 newest first. The build writes a static JSON file; there is no runtime server or
-separate feed to maintain. Each item has `id` (the post’s filename slug, without
-`.mdx`), `title`, `summary` (the post’s description), and `date` (UTC Unix
-timestamp in milliseconds). Its article is available at `/news/{id}/`.
+separate feed to maintain. Each item has `id` (the article’s folder name),
+`title`, `summary` (the post’s description), and `date` (UTC Unix timestamp in
+milliseconds). Its article is available at `/news/{id}/`.
 
 ## Build constraints
 

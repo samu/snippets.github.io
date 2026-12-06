@@ -241,12 +241,12 @@ const slugs = fs
   .filter((f) => f.endsWith(".mdx"))
   .map((f) => f.slice(0, -4));
 const newsEntries = fs
-  .readdirSync(path.join(content, "news"))
-  .filter((f) => f.endsWith(".mdx"))
-  .map((file) => ({
-    slug: file.slice(0, -4),
+  .readdirSync(path.join(content, "news"), { withFileTypes: true })
+  .filter((entry) => entry.isDirectory())
+  .map(({ name: slug }) => ({
+    slug,
     ...parseFrontmatter(
-      fs.readFileSync(path.join(content, "news", file), "utf8"),
+      fs.readFileSync(path.join(content, "news", slug, "index.mdx"), "utf8"),
     ).frontmatter,
   }));
 const publishedNews = newsEntries

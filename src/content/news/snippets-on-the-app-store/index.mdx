@@ -7,19 +7,19 @@ date: "2026-11-14"
 kind: announcement
 draft: true
 cover:
-  light: news/snippets-on-the-app-store/tasks-after/light.png
-  dark: news/snippets-on-the-app-store/tasks-after/dark.png
+  light: media/tasks-after/light.png
+  dark: media/tasks-after/dark.png
   alt:
     "The redesigned Snippets task dashboard with notes, priorities, and due
     dates"
 ---
 
-import AppStoreButton from "../../components/news/posts/snippets-on-the-app-store/AppStoreButton.astro";
-import LogoComparison from "../../components/news/posts/snippets-on-the-app-store/LogoComparison.astro";
-import LogoStudy from "../../components/news/posts/snippets-on-the-app-store/LogoStudy.astro";
-import NoteAnimation from "../../components/news/posts/snippets-on-the-app-store/NoteAnimation.astro";
-import ScreenshotComparison from "../../components/news/posts/snippets-on-the-app-store/ScreenshotComparison.astro";
-import ThemeGallery from "../../components/news/posts/snippets-on-the-app-store/ThemeGallery.astro";
+import AppStoreButton from "./components/AppStoreButton.astro";
+import LogoComparison from "./components/LogoComparison.astro";
+import LogoStudy from "./components/LogoStudy.astro";
+import NoteAnimation from "./components/NoteAnimation.astro";
+import ScreenshotComparison from "./components/ScreenshotComparison.astro";
+import ThemeGallery from "./components/ThemeGallery.astro";
 
 **Snippets is now available for iPhone on the App Store.** You can take your
 notes and tasks with you, whether you’re capturing something on the go or
@@ -84,8 +84,8 @@ Smaller type and more generous spacing make longer notes easier to read without
 making the interface feel oversized.
 
 <ScreenshotComparison
-  before="news/snippets-on-the-app-store/editor-before"
-  after="news/snippets-on-the-app-store/editor-after"
+  before="editor-before"
+  after="editor-after"
   subject="The Snippets rich-text editor"
   caption="The same journal entry, before and after the redesign."
 />
@@ -100,8 +100,8 @@ Dates, tags, and other details are still there, with less of a box around each
 one.
 
 <ScreenshotComparison
-  before="news/snippets-on-the-app-store/tasks-before"
-  after="news/snippets-on-the-app-store/tasks-after"
+  before="tasks-before"
+  after="tasks-after"
   subject="The Snippets task dashboard"
   caption="A task dashboard with open, upcoming, and completed work, before and after the redesign."
 />
