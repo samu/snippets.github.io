@@ -1,4 +1,17 @@
-const modules = import.meta.glob("../content/news/*.mdx", { eager: true });
+const modules = import.meta.glob("../content/news/*/index.mdx", {
+  eager: true,
+});
+const images = import.meta.glob(
+  "../content/news/*/media/**/*.{png,jpg,jpeg,webp,avif,gif,svg}",
+  { eager: true, import: "default" },
+);
+
+function getCoverImage(file, src) {
+  const path = file.replace(/index\.mdx$/, src);
+  const image = images[path];
+  if (!image) throw new Error(`News cover image not found: ${path}`);
+  return image;
+}
 
 export const newsKinds = {
   blog: { label: "Blog", action: "Read the story", icon: "pen" },
@@ -24,10 +37,7 @@ const dateFormat = new Intl.DateTimeFormat("en", {
 // Files are the source of truth: no separate list or page generator to maintain.
 export const news = Object.entries(modules)
   .map(([file, module]) => {
-    const slug = file
-      .split("/")
-      .at(-1)
-      .replace(/\.mdx$/, "");
+    const slug = file.split("/").at(-2);
     const {
       title,
       description,
@@ -71,7 +81,11 @@ export const news = Object.entries(modules)
       date,
       kind,
       version,
-      cover,
+      cover: cover && {
+        light: getCoverImage(file, cover.light),
+        dark: cover.dark ? getCoverImage(file, cover.dark) : undefined,
+        alt: cover.alt,
+      },
       sample,
       draft,
       ...newsKinds[kind],

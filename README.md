@@ -262,10 +262,9 @@ Markdown headings, lists, links and images work as usual.
 
 - `kind` is `blog`, `announcement`, or `release`; each gets its own label and
   accent color.
-- Quote the date and use `YYYY-MM-DD`, or `YYYY-MM-DDTHH:mm:ssZ` for an exact
-  UTC time. For example, `2026-12-03T19:00:00Z` is 8 p.m. in Zurich. The feed
-  preserves the time for the app’s cut-off checks. Entries are published when
-  the site is built; dates control ordering, not scheduled publication.
+- Quote the date and use `YYYY-MM-DD`. Times are not supported. Entries are
+  published when the site is built; dates control ordering, not scheduled
+  publication.
 - `version` is optional for release notes. Quote it, for example `"0.22.0"`.
 - `sample: true` adds a visible sample label and a noindex tag. Remove it when
   replacing the examples with real content.
@@ -273,9 +272,7 @@ Markdown headings, lists, links and images work as usual.
   with a Draft label, a preview notice, and a noindex tag. Production builds
   exclude its page, listing and related-post cards, and sitemap entry. Drafts
   are always excluded from `/news.json`, including in development. Omit the flag
-  or set it to `false` to publish on the next build. The v0.24.0 changelog uses
-  this while its entries are fictional; replace them with verified changes
-  before publishing.
+  or set it to `false` to publish on the next build.
 - An optional `cover` supplies the featured image: `light`, optional `dark`, and
   `alt`. Image paths are relative to the article’s folder and point into its
   `media/` directory, for example `media/tasks-after/light.png`. The news loader
@@ -318,8 +315,9 @@ throughout the site, including a native disclosure menu on mobile.
 `src/pages/news.json.js` generates `/news.json` from the published articles,
 newest first. The build writes a static JSON file; there is no runtime server or
 separate feed to maintain. Each item has `id` (the article’s folder name),
-`title`, `summary` (the post’s description), and `date` (UTC Unix timestamp in
-milliseconds). Its article is available at `/news/{id}/`.
+`title`, `summary` (the post’s description), and `date` (UTC midnight on the
+article’s date, expressed as a Unix timestamp in milliseconds). Its article is
+available at `/news/{id}/`.
 
 ## Build constraints
 
