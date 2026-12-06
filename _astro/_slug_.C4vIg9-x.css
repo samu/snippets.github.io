@@ -1,0 +1,103 @@
+.release-heading:where(.astro-6lad37jo) {
+  --release-color: light-dark(#b06a10, #f0c16d);
+}
+
+.release-heading-fixes:where(.astro-6lad37jo) {
+  --release-color: light-dark(#c24f68, #f39db1);
+}
+
+.release-heading-internal:where(.astro-6lad37jo) {
+  --release-color: light-dark(#8157b8, #c3a2eb);
+}
+
+.release-heading:where(.astro-6lad37jo) .heading-link:where(.astro-6lad37jo) {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.release-heading:where(.astro-6lad37jo) .release-heading-icon {
+  width: 26px;
+  height: 26px;
+  flex: 0 0 26px;
+  margin-top: .16em;
+  color: var(--release-color);
+}
+.news-back:where(.astro-hqq7p32a):hover {
+  color: var(--accent);
+}
+
+.news-back:where(.astro-hqq7p32a) {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 12px;
+  color: var(--muted);
+  margin-block: 28px;
+}
+
+.news-back:where(.astro-hqq7p32a) svg {
+  transform: rotate(180deg);
+  width: 16px;
+  height: 16px;
+}
+
+.update-article:where(.astro-hqq7p32a) {
+  max-width: 720px;
+  margin-inline: auto;
+}
+
+.update-article-header:where(.astro-hqq7p32a) {
+  margin-bottom: 24px;
+}
+
+.update-article-header:where(.astro-hqq7p32a) h1:where(.astro-hqq7p32a) {
+  font-size: clamp(32px, 3.5vw, 40px);
+  line-height: 1.2;
+  font-weight: 650;
+  letter-spacing: -.03em;
+  margin: 12px 0 0;
+  text-wrap: balance;
+}
+
+.sample-notice:where(.astro-hqq7p32a) {
+  font-size: 11px;
+  line-height: 1.7;
+  color: var(--muted);
+  padding-block: 12px;
+  border-block: 1px solid var(--border);
+  margin-bottom: 24px;
+}
+
+.update-article:where(.astro-hqq7p32a) .prose:where(.astro-hqq7p32a) {
+  font-size: 16px;
+  line-height: 1.85;
+}
+
+.update-article:where(.astro-hqq7p32a) .prose:where(.astro-hqq7p32a) h2 {
+  font-size: 26px;
+}
+
+@media (width <= 760px) {
+  .news-back:where(.astro-hqq7p32a) {
+    margin-block: 24px;
+  }
+
+  .update-article:where(.astro-hqq7p32a) .prose:where(.astro-hqq7p32a) {
+    font-size: 15px;
+  }
+
+  .update-article:where(.astro-hqq7p32a) .prose:where(.astro-hqq7p32a) h2 {
+    font-size: 23px;
+  }
+}
+
+@media print {
+  .news-back:where(.astro-hqq7p32a) {
+    display: none;
+  }
+
+  .update-article:where(.astro-hqq7p32a) {
+    max-width: none;
+  }
+}

@@ -1,0 +1,312 @@
+.store-action:where(.astro-jvpjhsvq) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+  margin: 28px 0 36px;
+}
+
+.store-action:where(.astro-jvpjhsvq) .store-button:where(.astro-jvpjhsvq) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 12px 20px;
+  border: 1px solid var(--action-bg);
+  border-radius: 8px;
+  background: var(--action-bg);
+  color: var(--action-ink);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: center;
+  text-decoration: none;
+}
+
+.news-page .prose .store-action:where(.astro-jvpjhsvq) a:where(.astro-jvpjhsvq).store-button[href] {
+  color: var(--action-ink);
+  text-decoration: none;
+}
+
+a:where(.astro-jvpjhsvq).store-button:hover {
+  background: var(--action-hover);
+  border-color: var(--action-hover);
+}
+
+.store-action:where(.astro-jvpjhsvq) > span:where(.astro-jvpjhsvq) {
+  font-size: 12px;
+  color: var(--muted);
+}
+.logo-comparison:where(.astro-btuoebcv) {
+  margin: 32px 0 40px;
+}
+
+.logo-pair:where(.astro-btuoebcv) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.logo-panel:where(.astro-btuoebcv) {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: light-dark(#fff, var(--paper));
+}
+
+.comparison-label:where(.astro-btuoebcv) {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.logo-stage:where(.astro-btuoebcv) {
+  min-height: 160px;
+  display: grid;
+  place-items: center;
+  padding-block: 12px;
+}
+
+.logo-stage:where(.astro-btuoebcv) img {
+  display: block;
+  height: auto;
+  margin: 0;
+}
+
+.logo-stage:where(.astro-btuoebcv) .logo-before {
+  width: min(67%, 128px);
+}
+
+.logo-stage:where(.astro-btuoebcv) .logo-after {
+  width: min(100%, 192px);
+  border-radius: 22%;
+}
+
+@media (width <= 480px) {
+  .logo-pair:where(.astro-btuoebcv) {
+    gap: 10px;
+  }
+
+  .logo-panel:where(.astro-btuoebcv) {
+    padding: 14px;
+  }
+
+  .logo-stage:where(.astro-btuoebcv) {
+    min-height: 140px;
+  }
+}
+.logo-study:where(.astro-osryel4a) {
+  margin: 36px 0 44px;
+}
+
+.fold-renders:where(.astro-osryel4a) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.fold-math:where(.astro-osryel4a) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 40px;
+  margin-top: 36px;
+}
+
+.fold-profile:where(.astro-osryel4a), .fold-coordinates:where(.astro-osryel4a) {
+  min-width: 0;
+}
+
+.fold-render:where(.astro-osryel4a) {
+  min-width: 0;
+  margin: 0;
+}
+
+.logo-study:where(.astro-osryel4a) img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
+.logo-study:where(.astro-osryel4a) .formula-label:where(.astro-osryel4a) {
+  margin: 0 0 18px;
+  color: var(--heading);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+math:where(.astro-osryel4a) {
+  margin: 0;
+  color: var(--heading);
+  font-size: 26px;
+}
+
+.formula-key:where(.astro-osryel4a) {
+  display: grid;
+  gap: 12px;
+  margin: 24px 0 0;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.formula-key:where(.astro-osryel4a) > div:where(.astro-osryel4a) {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 10px;
+}
+
+.formula-key:where(.astro-osryel4a) dt:where(.astro-osryel4a) {
+  color: var(--heading);
+  font-size: 15px;
+}
+
+.formula-key:where(.astro-osryel4a) dd:where(.astro-osryel4a) {
+  margin: 0;
+  color: var(--muted);
+}
+
+.coordinate-formulas:where(.astro-osryel4a) {
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+}
+
+.coordinate-formulas:where(.astro-osryel4a) math:where(.astro-osryel4a) {
+  font-size: 24px;
+}
+
+.logo-study:where(.astro-osryel4a) .formula-explanation:where(.astro-osryel4a) {
+  margin: 22px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+@media (width <= 600px) {
+  .fold-renders:where(.astro-osryel4a) {
+    gap: 12px;
+  }
+
+  .fold-math:where(.astro-osryel4a) {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .formula-key:where(.astro-osryel4a) {
+    font-size: 13px;
+  }
+}
+.note-animation:where(.astro-sgcvzu5w) {
+  width: min(100%, 320px);
+  margin: 32px auto 44px;
+}
+
+.note-animation:where(.astro-sgcvzu5w) img:where(.astro-sgcvzu5w) {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+.screenshot-comparison:where(.astro-i5uf7she) {
+  width: min(1080px, 100vw - 80px);
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 32px 0 44px;
+}
+
+.comparison-grid:where(.astro-i5uf7she) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  align-items: start;
+}
+
+.comparison-panel:where(.astro-i5uf7she) {
+  min-width: 0;
+}
+
+.comparison-panel:where(.astro-i5uf7she) .comparison-label:where(.astro-i5uf7she) {
+  margin: 0 0 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.screenshot-frame:where(.astro-i5uf7she) {
+  display: block;
+  border: 1px solid var(--screenshot-edge);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.screenshot-frame:where(.astro-i5uf7she) img:where(.astro-i5uf7she) {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (width <= 760px) {
+  .screenshot-comparison:where(.astro-i5uf7she) {
+    width: 100%;
+    position: static;
+    transform: none;
+  }
+
+  .comparison-grid:where(.astro-i5uf7she) {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+@media print {
+  .screenshot-comparison:where(.astro-i5uf7she) {
+    width: 100%;
+    position: static;
+    transform: none;
+    break-inside: avoid;
+  }
+}
+.theme-mosaic:where(.astro-qc35kelr) {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  width: min(1080px, 100vw - 80px);
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 32px 0 44px;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.theme-mosaic:where(.astro-qc35kelr) img {
+  display: block;
+  min-width: 0;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1150 / 675;
+  object-fit: cover;
+}
+
+@media (width <= 760px) {
+  .theme-mosaic:where(.astro-qc35kelr) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    position: static;
+    transform: none;
+  }
+}
+
+@media print {
+  .theme-mosaic:where(.astro-qc35kelr) {
+    width: 100%;
+    position: static;
+    transform: none;
+    break-inside: avoid;
+  }
+}
